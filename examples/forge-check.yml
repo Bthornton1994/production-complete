@@ -1,0 +1,20 @@
+# Copy to .github/workflows/forge-check.yml in your product repo.
+# Every push shows which checks pass, which fail, and which need a reviewer.
+name: forge-check
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  forge-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history: the secret scan and gold-set checks need every commit
+      - uses: Bthornton1994/production-complete@v1
+        with:
+          mode: intake            # intake while you work on Module 0; capstone once you have a gold set
+          # url: https://your.app # uncomment once deployed to probe spending routes
+          # online: "true"        # verify your gold-set registration time (GitHub issue registrations)
